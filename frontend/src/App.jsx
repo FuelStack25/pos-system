@@ -4,6 +4,7 @@ import ProtectedRoute from './components/ProtectedRoute'
 import Layout from './components/Layout'
 import Login from './pages/Login'
 import Dashboard from './pages/Dashboard'
+import Sales from './pages/Sales'
 import Products from './pages/Products'
 import Clients from './pages/Clients'
 import Reports from './pages/Reports'
@@ -23,6 +24,7 @@ export default function App() {
             }
           >
             <Route index element={<Dashboard />} />
+            <Route path="sales" element={<Sales />} />
             <Route path="products" element={<Products />} />
             <Route path="clients" element={<Clients />} />
             <Route path="reports" element={<Reports />} />

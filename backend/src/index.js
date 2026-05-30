@@ -15,6 +15,7 @@ app.use('/api/auth', require('./routes/auth'))
 app.use('/api/products', auth, require('./routes/products'))
 app.use('/api/clients', auth, require('./routes/clients'))
 app.use('/api/reports', auth, require('./routes/reports'))
+app.use('/api/sales', auth, require('./routes/sales'))
 
 app.get('/api/health', (_, res) => res.json({ status: 'ok' }))
 

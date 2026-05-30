@@ -387,6 +387,88 @@ curl "http://localhost:3000/api/reports/top-products?period=month&limit=5" \
 
 ---
 
+### Sales
+
+#### `GET /sales`
+
+Returns the last 50 sales with client name.
+
+**Response `200`:**
+```json
+[
+  {
+    "id": 1,
+    "total": 2400.00,
+    "client_name": "John Doe",
+    "created_at": "2025-01-10 14:32:00"
+  }
+]
+```
+
+```bash
+curl http://localhost:3000/api/sales \
+  -H "Authorization: Bearer <token>"
+```
+
+---
+
+#### `GET /sales/:id`
+
+Returns a sale with its line items.
+
+**Response `200`:**
+```json
+{
+  "id": 1,
+  "total": 2400.00,
+  "client_name": "John Doe",
+  "client_email": "john@example.com",
+  "created_at": "2025-01-10 14:32:00",
+  "items": [
+    {
+      "product_name": "Laptop",
+      "quantity": 2,
+      "unit_price": 1200.00
+    }
+  ]
+}
+```
+
+```bash
+curl http://localhost:3000/api/sales/1 \
+  -H "Authorization: Bearer <token>"
+```
+
+---
+
+#### `POST /sales`
+
+Creates a sale, decrements stock for each item, and runs atomically inside a transaction.
+
+**Request body:**
+```json
+{
+  "client_id": 1,
+  "items": [
+    { "product_id": 3, "quantity": 2, "unit_price": 1200.00 }
+  ]
+}
+```
+
+> `client_id` is optional. `items` must have at least one entry.
+
+**Response `201`:** Created sale object  
+**Error `400`:** Insufficient stock or product not found
+
+```bash
+curl -X POST http://localhost:3000/api/sales \
+  -H "Authorization: Bearer <token>" \
+  -H "Content-Type: application/json" \
+  -d '{"client_id":1,"items":[{"product_id":3,"quantity":2,"unit_price":1200}]}'
+```
+
+---
+
 ## Project Structure
 
 ```
@@ -401,7 +483,8 @@ mini-pos/
 │   │   │   ├── auth.js
 │   │   │   ├── products.js
 │   │   │   ├── clients.js
-│   │   │   └── reports.js
+│   │   │   ├── reports.js
+│   │   │   └── sales.js
 │   │   └── index.js             # Express app entry
 │   ├── .env.example
 │   └── package.json
@@ -415,6 +498,7 @@ mini-pos/
 │   │   ├── pages/
 │   │   │   ├── Login.jsx
 │   │   │   ├── Dashboard.jsx
+│   │   │   ├── Sales.jsx
 │   │   │   ├── Products.jsx
 │   │   │   ├── Clients.jsx
 │   │   │   └── Reports.jsx

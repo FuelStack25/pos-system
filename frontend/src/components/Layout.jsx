@@ -1,9 +1,10 @@
 import { NavLink, Outlet, useNavigate } from 'react-router-dom'
-import { LayoutDashboard, Package, Users, BarChart2, LogOut } from 'lucide-react'
+import { LayoutDashboard, Package, Users, BarChart2, ShoppingCart, LogOut } from 'lucide-react'
 import { useAuth } from '../context/AuthContext'
 
 const nav = [
   { to: '/', icon: LayoutDashboard, label: 'Dashboard' },
+  { to: '/sales', icon: ShoppingCart, label: 'Caja' },
   { to: '/products', icon: Package, label: 'Productos' },
   { to: '/clients', icon: Users, label: 'Clientes' },
   { to: '/reports', icon: BarChart2, label: 'Reportes' },
